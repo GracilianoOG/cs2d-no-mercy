@@ -1,3 +1,5 @@
+require("setup")
+
 -- Local Variables --
 local colorId={colWhite="©255255255", colRed="©255000000", colGreen="©000255000", colBlue="©000000255", colYellow="©255255000", colOrange="©255100000"}
 local fleshId={" weapons/machete_hit.wav"," materials/flesh2.wav"," weapons/ricmetal1.wav"}
@@ -5,47 +7,6 @@ local imageId
 
 -- Global Variables --
 gamePlus={bonusHardcore=false,bonusArmor=false,bonusChain=false,bonusFlame=false}
-
--- General | Basic --
-parse ("sv_gamemode 2")
-parse ("sv_offscreendamage 1")
-parse ("sv_specmode 0")
-parse ("sv_fow 1")
-parse ("mp_flashlight 1")
-parse ("mp_autoteambalance 0")
-parse ("mp_kevlar 0.3")
-parse ("mp_weaponfadeout 60")
-parse ("mp_infammo 0")
-
-
--- General | Optional --
--- parse ("mp_startmoney 0")
--- parse ("mp_dmspawnmoney 0")
--- parse ("mp_randomspawn 0")
--- parse ("mp_killbuildingmoney 0")
--- parse ("sv_friendlyfire 0")
--- parse ("mp_hud 11") -- Default: 127
-
--- Turret Configuration --
-parse ("mp_turretdamage 8")
-parse ("mp_building_health Turret 200")
-
--- Weapons Configuration | Attack DMG ((maxClip+maxAmmo)*wpnDmg==totDMG) --
-parse ("mp_wpndmg knife 20")
-parse ("mp_wpndmg_z1 knife 40")
-parse ("mp_wpndmg wrench 50")
-parse ("mp_wpndmg he 150")
-parse ("mp_wpndmg mine 200")
-parse ("mp_wpndmg lasermine 200")
-parse ("mp_wpndmg satchelcharge 180")
-parse ("mp_wpndmg elite 21") -- 2835 DMG --
-parse ("mp_wpndmg usp 25") -- 2800 DMG --
-parse ("mp_wpndmg deagle 50") -- 2100 DMG --
-parse ("mp_wpndmg tmp 15") -- 2250 DMG --
-parse ("mp_wpndmg mp5 16") -- 2400 DMG --
-parse ("mp_wpndmg m4a1 20") -- 2400 DMG --
-parse ("mp_wpndmg m249 19") -- 5700 DMG --
-parse ("mp_wpndmg m3 30") -- 1200/6000 DMG --
 
 -- Fadeout --
 function createImage()
