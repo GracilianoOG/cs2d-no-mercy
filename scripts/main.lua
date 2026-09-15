@@ -1,4 +1,4 @@
-require("setup")
+dofile("sys/lua/nm/setup.lua")
 
 -- Local Variables --
 local colorId={colWhite="©255255255", colRed="©255000000", colGreen="©000255000", colBlue="©000000255", colYellow="©255255000", colOrange="©255100000"}
