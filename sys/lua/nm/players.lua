@@ -10,22 +10,24 @@ end
 
 function chooseLoadout(id)
 	-- Default loadout
-	if (player(id, "team") == 2) and (player(id, "deaths") <= 0) then
-		parse ("setmaxhealth " .. id .. " 100")
-		parse ("sethealth " .. id .. " 100")
-		parse ("setarmor " .. id .. " 100")
-		parse ("speedmod " .. id .. " 2")
-		return "1,21,51,59"; -- 1 = USP | 21 = TMP | 51 = HE | 59 = NV --
-	end
-	-- After death loadout
-	if (player(id, "team") == 2) and (player(id, "deaths") > 0) then
-		parse ("setmaxhealth " .. id .. " 100")
-		parse ("sethealth " .. id .. " 80")
-		parse ("setarmor " .. id .. " 20")
-		parse ("setammo " .. id .. " 1 " .. " 12 " .. "12") -- Full USP + 1 Mag --
-		parse ("setammo " .. id .. " 21 " .. " 30 " .. "30") -- Full TMP + 1 Mag --
-		parse ("speedmod " .. id .. " 2")
-		return "1,21"; -- 1 = USP | 21 = TMP --
+	if (player(id, "team") == 2)
+		if (player(id, "deaths") <= 0) then
+			parse ("setmaxhealth " .. id .. " 100")
+			parse ("sethealth " .. id .. " 100")
+			parse ("setarmor " .. id .. " 100")
+			parse ("speedmod " .. id .. " 2")
+			return "1,21,51,59"; -- 1 = USP | 21 = TMP | 51 = HE | 59 = NV --
+		end
+		-- After death loadout
+		if (player(id, "deaths") > 0) then
+			parse ("setmaxhealth " .. id .. " 100")
+			parse ("sethealth " .. id .. " 80")
+			parse ("setarmor " .. id .. " 20")
+			parse ("setammo " .. id .. " 1 " .. " 12 " .. "12") -- Full USP + 1 Mag --
+			parse ("setammo " .. id .. " 21 " .. " 30 " .. "30") -- Full TMP + 1 Mag --
+			parse ("speedmod " .. id .. " 2")
+			return "1,21"; -- 1 = USP | 21 = TMP --
+		end
 	end
 end
 
