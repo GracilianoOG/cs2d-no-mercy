@@ -33,7 +33,7 @@ function chooseLoadout(id)
 
 		if (player(id, "deaths") <= 0) then
 			return getMainLoadout(id)
-    elseif (player(id, "deaths") > 0) then
+    else
 			return getDeathLoadout(id)
 		end
 	end
