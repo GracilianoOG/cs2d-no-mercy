@@ -18,18 +18,18 @@ local SIDE_ARM = {
 local main_loadout = { MAIN_WPN.id, SIDE_ARM.id, GRENADE, NIGHT_VISION }
 local death_loadout = { MAIN_WPN.id, SIDE_ARM.id }
 
-function getDefaultStats(id)
+local function getDefaultStats(id)
   parse("setmaxhealth " .. id .. " 100")
   parse("sethealth " .. id .. " 100")
   parse("speedmod " .. id .. " 2")
 end
 
-function getMainLoadout(id)
+local function getMainLoadout(id)
   parse("setarmor " .. id .. " 100")
   return table.concat(main_loadout, ",")
 end
 
-function getDeathLoadout(id)
+local function getDeathLoadout(id)
   parse("setarmor " .. id .. " 50")
   parse("setammo " .. id .. " " .. MAIN_WPN.id .. " " .. MAIN_WPN.ammo .. " " .. MAIN_WPN.spare)
   parse("setammo " .. id .. " " .. SIDE_ARM.id .. " " .. SIDE_ARM.ammo .. " " .. SIDE_ARM.spare)
