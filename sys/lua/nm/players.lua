@@ -28,13 +28,12 @@ function chooseLoadout(id)
 	end
 end
 
--- Hit System | Damage Indicator --
-function isHit(id,sid,weapon,hpdmg)
-	if (player(id,"bot")==false) and (hpdmg>=0 and hpdmg<10) then
-		parse ("Shake "..id.." 2") -- Minor damage --
-	elseif (player(id,"bot")==false) and (hpdmg>=10) then
-		parse ("Shake "..id.." 4") -- Major damage --
-		parse ("sv_sound2 "..id..fleshId[math.random(1,3)])
+function createHitEffect(id, sid, weapon, hpdmg)
+	if (player(id, "bot") == false) and (hpdmg >= 0 and hpdmg < 10) then
+		parse ("Shake " .. id .. " 2") -- Minor damage --
+	elseif (player(id, "bot") == false) and (hpdmg >= 10) then
+		parse ("Shake " .. id .. " 4") -- Major damage --
+		parse ("sv_sound2 " .. id .. fleshId[math.random(1,3)])
 	end
 end
 
@@ -58,5 +57,5 @@ end
 
 addhook ("team","blockTerroristPlayer")
 addhook ("spawn","chooseLoadout")
-addhook ("hit","isHit")
+addhook ("hit","createHitEffect")
 addhook ("die","playerDeath")
