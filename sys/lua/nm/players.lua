@@ -1,5 +1,6 @@
 local colors = require("nm.colors")
 local hit_sounds = require("nm.hit_sounds")
+local MAX_DEATHS = 3
 
 function blockTerroristPlayer(id, team)
 	if (team == 1) then
@@ -19,15 +20,15 @@ end
 
 function dropOnDeath(id, iid, sid)
 	-- If player dies three times or more, shows a message about their shenanigans, and can't drop anymore --
-	if (player(id, "deaths") > 3) then
+	if (player(id, "deaths") > MAX_DEATHS) then
 		msg2(id, colors.yellow .. "(!) " .. colors.orange .. "You died a lot! You can no longer drop items!!!")
 	end
 
 	-- If (too many deaths) OR (friendly fire) AND [attacker](Is a player) OR (player suicided) THEN drops nothing --
-	if (player(id, "deaths") > 3) or (player(id, "team") == (player(iid,"team")) and (iid >= 1) or (sid == 0)) then
+	if (player(id, "deaths") > MAX_DEATHS) or (player(id, "team") == (player(iid,"team")) and (iid >= 1) or (sid == 0)) then
 		return 1 -- Cannot drop
 	else
-		if (player(id,"deaths") <= 3) then
+		if (player(id,"deaths") <= MAX_DEATHS) then
 			msg2(id, colors.yellow .. "(!) " .. colors.orange .. "You died and won't receive full loadout. Go get your trash back, fast!")
 		end
 		return 0 -- Otherwise, allows drop
