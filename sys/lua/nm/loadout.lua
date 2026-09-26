@@ -29,7 +29,7 @@ end
 
 function chooseLoadout(id)
 	if (player(id, "team") == 2) then
-    getDefaultStats()
+    getDefaultStats(id)
 
 		if (player(id, "deaths") <= 0) then
 			return getMainLoadout(id)
