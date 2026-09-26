@@ -19,7 +19,7 @@ end
 
 function dropOnDeath(id, iid, sid)
 	-- If player dies three times or more, shows a message about their shenanigans, and can't drop anymore --
-	if (player(id, "deaths") == 3) then
+	if (player(id, "deaths") > 3) then
 		msg2(id, colors.yellow .. "(!) " .. colors.orange .. "You died a lot! You can no longer drop items!!!")
 	end
 
