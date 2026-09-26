@@ -1,8 +1,9 @@
 dofile("sys/lua/nm/setup.lua")
 dofile("sys/lua/nm/players.lua")
 
+local colors = require("nm.colors")
+
 -- Local Variables --
-local colorId={colWhite="©255255255", colRed="©255000000", colGreen="©000255000", colBlue="©000000255", colYellow="©255255000", colOrange="©255100000"}
 local fleshId={" weapons/machete_hit.wav"," materials/flesh2.wav"," weapons/ricmetal1.wav"}
 local imageId
 
@@ -28,7 +29,7 @@ function noBuild(id)
 	if (not(player(id,"weapontype")==74)) then
 		return 0 -- Can place mines --
 	else
-		msg2(id,colorId.colYellow.."(!) "..colorId.colOrange.."Wrench is only for "..colorId.colRed.."combat!")
+		msg2(id,colors.yellow.."(!) "..colors.orange.."Wrench is only for "..colors.red.."combat!")
 		return 1 -- Cannot build turrets, walls, etc. --
 	end
 end
