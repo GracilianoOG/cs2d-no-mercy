@@ -21,8 +21,8 @@ function chooseLoadout(id)
 		parse ("setmaxhealth " .. id .. " 100")
 		parse ("sethealth " .. id .. " 80")
 		parse ("setarmor " .. id .. " 20")
-		parse ("setammo " .. id .. " 1 ".." 12 ".."12") -- Full USP + 1 Mag --
-		parse ("setammo " .. id .. " 21 ".." 30 ".."30") -- Full TMP + 1 Mag --
+		parse ("setammo " .. id .. " 1 " .. " 12 " .. "12") -- Full USP + 1 Mag --
+		parse ("setammo " .. id .. " 21 " .. " 30 " .. "30") -- Full TMP + 1 Mag --
 		parse ("speedmod " .. id .. " 2")
 		return "1,21"; -- 1 = USP | 21 = TMP --
 	end
