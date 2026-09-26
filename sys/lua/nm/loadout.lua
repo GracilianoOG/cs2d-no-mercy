@@ -15,7 +15,7 @@ function chooseLoadout(id)
     parse ("setmaxhealth " .. id .. " 100")
     parse ("sethealth " .. id .. " 100")
     parse ("speedmod " .. id .. " 2")
-    
+
 		if (player(id, "deaths") <= 0) then
 			parse ("setarmor " .. id .. " 100")
 			return table.concat(main_loadout, ",")
@@ -23,8 +23,8 @@ function chooseLoadout(id)
 		-- After death loadout
 		if (player(id, "deaths") > 0) then
 			parse ("setarmor " .. id .. " 50")
-			parse ("setammo " .. id .. " 1 " .. " 12 " .. "24") -- Full USP + 2 Mags --
-			parse ("setammo " .. id .. " 21 " .. " 30 " .. "30") -- Full TMP + 1 Mag --
+			parse ("setammo " .. id .. MAIN_WPN .. " 30 " .. "30")
+			parse ("setammo " .. id .. SIDE_ARM .. " 12 " .. "24")
 			return table.concat(death_loadout, ",")
 		end
 	end
