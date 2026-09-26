@@ -8,6 +8,7 @@ parse("mp_autoteambalance 0")
 parse("mp_kevlar 0.3")
 parse("mp_weaponfadeout 60")
 parse("mp_infammo 0")
+parse("mp_hud 11")
 
 -- Turret Configuration --
 parse("mp_turretdamage 8")
