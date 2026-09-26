@@ -1,5 +1,3 @@
-dofile("sys/lua/nm/loadout.lua")
-
 local colors = require("nm.colors")
 local hit_sounds = require("nm.hit_sounds")
 

@@ -1,4 +1,5 @@
 dofile("sys/lua/nm/setup.lua")
+dofile("sys/lua/nm/loadout.lua")
 dofile("sys/lua/nm/players.lua")
 
 local colors = require("nm.colors")
