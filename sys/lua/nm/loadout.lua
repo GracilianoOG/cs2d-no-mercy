@@ -9,6 +9,18 @@ local SIDE_ARM = USP
 local main_loadout = { MAIN_WPN, SIDE_ARM, GRENADE, NIGHT_VISION }
 local death_loadout = { MAIN_WPN, SIDE_ARM }
 
+function getMainLoadout(id)
+  parse("setarmor " .. id .. " 100")
+  return table.concat(main_loadout, ",")
+end
+
+function getDeathLoadout(id)
+  parse("setarmor " .. id .. " 50")
+  parse("setammo " .. id .. " " .. MAIN_WPN .. " 30 " .. "30")
+  parse("setammo " .. id .. " " .. SIDE_ARM .. " 12 " .. "24")
+  return table.concat(death_loadout, ",")
+end
+
 function chooseLoadout(id)
 	if (player(id, "team") == 2) then
     parse("setmaxhealth " .. id .. " 100")
@@ -16,15 +28,11 @@ function chooseLoadout(id)
     parse("speedmod " .. id .. " 2")
 
 		if (player(id, "deaths") <= 0) then
-			parse("setarmor " .. id .. " 100")
-			return table.concat(main_loadout, ",")
+			return getMainLoadout(id)
 		end
 
 		if (player(id, "deaths") > 0) then
-			parse("setarmor " .. id .. " 50")
-			parse("setammo " .. id .. MAIN_WPN .. " 30 " .. "30")
-			parse("setammo " .. id .. SIDE_ARM .. " 12 " .. "24")
-			return table.concat(death_loadout, ",")
+			return getDeathLoadout(id)
 		end
 	end
 end
