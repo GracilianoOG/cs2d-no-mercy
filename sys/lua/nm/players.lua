@@ -1,6 +1,8 @@
+local colors = require("colors")
+
 function blockTerroristPlayer(id, team)
 	if (team == 1) then
-		msg2(id, colorId.colYellow .. "(!) " .. colorId.colOrange .. "Players cannot spawn as " .. colorId.colRed .. "Terrorists! " .. colorId.colOrange .."Please, choose a ".. colorId.colBlue.."Counter-Terrorist!")
+		msg2(id, colors.yellow .. "(!) " .. colors.orange .. "Players cannot spawn as " .. colors.red .. "Terrorists! " .. colors.orange .."Please, choose a ".. colors.blue.."Counter-Terrorist!")
 		return 1
 	end
 end
@@ -41,7 +43,7 @@ end
 function playerDeath(id,iid,sid)
 	-- If player dies three times or more, shows a message about their shenanigans, and can't drop anymore --
 	if (player(id,"deaths")==3) then
-		msg2(id,colorId.colYellow.."(!) "..colorId.colOrange.."You died a lot! You can no longer drop items!!!")
+		msg2(id,colors.yellow.."(!) "..colors.orange.."You died a lot! You can no longer drop items!!!")
 	end
 		
 	-- If (too many deaths) OR (friendly fire) AND [attacker](Is a player) OR (player suicided) THEN drops nothing --
@@ -49,7 +51,7 @@ function playerDeath(id,iid,sid)
 		return 1 -- Cannot drop
 	else
 		if (player(id,"deaths")<=3) then
-			msg2(id,colorId.colYellow.."(!) "..colorId.colOrange.."You died and won't receive full loadout. Go get your trash back, fast!")
+			msg2(id,colors.yellow.."(!) "..colors.orange.."You died and won't receive full loadout. Go get your trash back, fast!")
 		end
 		return 0 -- Otherwise, allows drop
 	end
