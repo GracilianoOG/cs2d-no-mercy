@@ -1,7 +1,6 @@
--- Player Team | If player chooses T, can't spawn | Mustn't disable --
-function chsTeam(id,cteam)
-	if (cteam==1) then -- Here, not even bots can spawn as terrorists. Add "(player(id,"bot")==false)" if necessary.
-		msg2(id,colorId.colYellow.."(!) "..colorId.colOrange.."Players cannot spawn as "..colorId.colRed.."Terrorists! "..colorId.colOrange.."Please, choose a "..colorId.colBlue.."Counter-Terrorist!")
+function blockTerroristPlayer(id, team)
+	if (team == 1) then
+		msg2(id, colorId.colYellow .. "(!) " .. colorId.colOrange .. "Players cannot spawn as " .. colorId.colRed .. "Terrorists! " .. colorId.colOrange .."Please, choose a ".. colorId.colBlue.."Counter-Terrorist!")
 		return 1
 	end
 end
@@ -56,7 +55,7 @@ function playerDeath(id,iid,sid)
 	end
 end
 
-addhook ("team","chsTeam")
+addhook ("team","blockTerroristPlayer")
 addhook ("spawn","playerProfile")
 addhook ("hit","isHit")
 addhook ("die","playerDeath")
