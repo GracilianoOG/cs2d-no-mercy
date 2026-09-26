@@ -3,7 +3,9 @@ local MAX_DEATHS = 3
 
 local function warnDropStatus(id)
   if (player(id, "deaths") <= MAX_DEATHS) then
-    msg2(id, colors.yellow .. "(!) " .. colors.orange .. "You died and won't receive full loadout. Go get your trash back, fast!")
+    local player_deaths = player(id, "deaths")
+    local remaining_lives = MAX_DEATHS - player_deaths
+    msg2(id, colors.yellow .. "(!) " .. colors.orange .. "You died and won't receive full loadout. Remaining tries: " .. remaining_lives)
   else
 		msg2(id, colors.yellow .. "(!) " .. colors.orange .. "You died a lot! You can no longer drop items!!!")
 	end
