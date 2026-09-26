@@ -10,7 +10,7 @@ end
 
 function chooseLoadout(id)
 	-- Default loadout
-	if (player(id, "team") == 2)
+	if (player(id, "team") == 2) then
 		if (player(id, "deaths") <= 0) then
 			parse ("setmaxhealth " .. id .. " 100")
 			parse ("sethealth " .. id .. " 100")
