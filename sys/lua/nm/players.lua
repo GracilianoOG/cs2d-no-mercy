@@ -1,4 +1,4 @@
-local colors = require("colors")
+local colors = require("nm.colors")
 
 function blockTerroristPlayer(id, team)
 	if (team == 1) then
