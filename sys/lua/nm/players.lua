@@ -7,24 +7,23 @@ function blockTerroristPlayer(id, team)
 	end
 end
 
--- Player Profile | Loadout | Mustn't disable --
-function playerProfile(id)
-	-- If player is CT, and is the first spawn then receives full loadout --
-	if (player(id,"team")==2) and (player(id,"deaths")<=0) then
-		parse ("setmaxhealth "..id.." 100")
-		parse ("sethealth "..id.." 100")
-		parse ("setarmor "..id.." 100")
-		parse ("speedmod "..id.." 2")
+function chooseLoadout(id)
+	-- Default loadout
+	if (player(id, "team") == 2) and (player(id, "deaths") <= 0) then
+		parse ("setmaxhealth " .. id .. " 100")
+		parse ("sethealth " .. id .. " 100")
+		parse ("setarmor " .. id .. " 100")
+		parse ("speedmod " .. id .. " 2")
 		return "1,21,51,59"; -- 1 = USP | 21 = TMP | 51 = HE | 59 = NV --
 	end
-	-- If player is CT, and respawn after death, punishes by receiving partial loadout, enough to try and get their loot back --
-	if (player(id,"team")==2) and (player(id,"deaths")>0) then
-		parse ("setmaxhealth "..id.." 100")
-		parse ("sethealth "..id.." 80")
-		parse ("setarmor "..id.." 20")
-		parse ("setammo "..id.." 1 ".." 12 ".."12") -- Full USP + 1 Mag --
-		parse ("setammo "..id.." 21 ".." 30 ".."30") -- Full TMP + 1 Mag --
-		parse ("speedmod "..id.." 2")
+	-- After death loadout
+	if (player(id, "team") == 2) and (player(id, "deaths") > 0) then
+		parse ("setmaxhealth " .. id .. " 100")
+		parse ("sethealth " .. id .. " 80")
+		parse ("setarmor " .. id .. " 20")
+		parse ("setammo " .. id .. " 1 ".." 12 ".."12") -- Full USP + 1 Mag --
+		parse ("setammo " .. id .. " 21 ".." 30 ".."30") -- Full TMP + 1 Mag --
+		parse ("speedmod " .. id .. " 2")
 		return "1,21"; -- 1 = USP | 21 = TMP --
 	end
 end
@@ -58,6 +57,6 @@ function playerDeath(id,iid,sid)
 end
 
 addhook ("team","blockTerroristPlayer")
-addhook ("spawn","playerProfile")
+addhook ("spawn","chooseLoadout")
 addhook ("hit","isHit")
 addhook ("die","playerDeath")
