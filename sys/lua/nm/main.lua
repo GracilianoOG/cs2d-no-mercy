@@ -4,7 +4,6 @@ dofile("sys/lua/nm/players.lua")
 local colors = require("nm.colors")
 
 -- Local Variables --
-local fleshId={" weapons/machete_hit.wav"," materials/flesh2.wav"," weapons/ricmetal1.wav"}
 local imageId
 
 -- Global Variables --
