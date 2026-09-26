@@ -3,11 +3,20 @@ local USP = 1
 local GRENADE = 51
 local NIGHT_VISION = 59
 
-local MAIN_WPN = TMP
-local SIDE_ARM = USP
+local MAIN_WPN = {
+  id = TMP,
+  ammo = 30,
+  spare = 30,
+}
 
-local main_loadout = { MAIN_WPN, SIDE_ARM, GRENADE, NIGHT_VISION }
-local death_loadout = { MAIN_WPN, SIDE_ARM }
+local SIDE_ARM = {
+  id = USP,
+  ammo = 12,
+  spare = 24,
+}
+
+local main_loadout = { MAIN_WPN.id, SIDE_ARM.id, GRENADE, NIGHT_VISION }
+local death_loadout = { MAIN_WPN.id, SIDE_ARM.id }
 
 function getDefaultStats(id)
   parse("setmaxhealth " .. id .. " 100")
@@ -22,8 +31,8 @@ end
 
 function getDeathLoadout(id)
   parse("setarmor " .. id .. " 50")
-  parse("setammo " .. id .. " " .. MAIN_WPN .. " 30 " .. "30")
-  parse("setammo " .. id .. " " .. SIDE_ARM .. " 12 " .. "24")
+  parse("setammo " .. id .. " " .. MAIN_WPN.id .. " " .. MAIN_WPN.ammo .. " " .. MAIN_WPN.spare)
+  parse("setammo " .. id .. " " .. SIDE_ARM.id .. " " .. SIDE_ARM.ammo .. " " .. SIDE_ARM.spare)
   return table.concat(death_loadout, ",")
 end
 
