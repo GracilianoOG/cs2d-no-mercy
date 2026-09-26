@@ -10,7 +10,6 @@ local main_loadout = { MAIN_WPN, SIDE_ARM, GRENADE, NIGHT_VISION }
 local death_loadout = { MAIN_WPN, SIDE_ARM }
 
 function chooseLoadout(id)
-	-- Default loadout
 	if (player(id, "team") == 2) then
     parse ("setmaxhealth " .. id .. " 100")
     parse ("sethealth " .. id .. " 100")
@@ -20,7 +19,7 @@ function chooseLoadout(id)
 			parse ("setarmor " .. id .. " 100")
 			return table.concat(main_loadout, ",")
 		end
-		-- After death loadout
+
 		if (player(id, "deaths") > 0) then
 			parse ("setarmor " .. id .. " 50")
 			parse ("setammo " .. id .. MAIN_WPN .. " 30 " .. "30")
