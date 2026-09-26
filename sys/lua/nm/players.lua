@@ -1,4 +1,5 @@
 local colors = require("nm.colors")
+local hit_sounds = require("nm.hit_sounds")
 
 function blockTerroristPlayer(id, team)
 	if (team == 1) then
@@ -33,7 +34,7 @@ function createHitEffect(id, sid, weapon, hpdmg)
 		parse ("Shake " .. id .. " 2") -- Minor damage --
 	elseif (player(id, "bot") == false) and (hpdmg >= 10) then
 		parse ("Shake " .. id .. " 4") -- Major damage --
-		parse ("sv_sound2 " .. id .. fleshId[math.random(1,3)])
+		parse ("sv_sound2 " .. id .. hit_sounds[math.random(1,3)])
 	end
 end
 
