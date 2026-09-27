@@ -18,34 +18,34 @@ local SIDE_ARM = {
 local main_loadout = { MAIN_WPN.id, SIDE_ARM.id, GRENADE, NIGHT_VISION }
 local death_loadout = { MAIN_WPN.id, SIDE_ARM.id }
 
-local function getDefaultStats(id)
+local function get_default_stats(id)
   parse("setmaxhealth " .. id .. " 100")
   parse("sethealth " .. id .. " 100")
   parse("speedmod " .. id .. " 2")
 end
 
-local function getMainLoadout(id)
+local function get_main_loadout(id)
   parse("setarmor " .. id .. " 100")
   return table.concat(main_loadout, ",")
 end
 
-local function getDeathLoadout(id)
+local function get_death_loadout(id)
   parse("setarmor " .. id .. " 50")
   parse("setammo " .. id .. " " .. MAIN_WPN.id .. " " .. MAIN_WPN.ammo .. " " .. MAIN_WPN.spare)
   parse("setammo " .. id .. " " .. SIDE_ARM.id .. " " .. SIDE_ARM.ammo .. " " .. SIDE_ARM.spare)
   return table.concat(death_loadout, ",")
 end
 
-function chooseLoadout(id)
+function choose_loadout(id)
 	if(player(id, "team") == 2) then
-    getDefaultStats(id)
+    get_default_stats(id)
 
 		if(player(id, "deaths") <= 0) then
-			return getMainLoadout(id)
+			return get_main_loadout(id)
     else
-			return getDeathLoadout(id)
+			return get_death_loadout(id)
 		end
 	end
 end
 
-addhook("spawn", "chooseLoadout")
+addhook("spawn", "choose_loadout")

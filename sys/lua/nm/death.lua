@@ -1,7 +1,7 @@
 local colors = require("nm.colors")
 local MAX_DEATHS = 3
 
-local function warnDropStatus(id)
+local function warn_drop_status(id)
   if(player(id, "deaths") <= MAX_DEATHS) then
     local player_deaths = player(id, "deaths")
     local remaining_lives = MAX_DEATHS - player_deaths
@@ -11,13 +11,13 @@ local function warnDropStatus(id)
 	end
 end
 
-function dropOnDeath(id, iid, sid)
+function drop_on_death(id, iid, sid)
 	local EXCEEDED_DEATHS = player(id, "deaths") > MAX_DEATHS
 	local IS_FRIENDLY_FIRE = player(id, "team") == player(iid, "team")
 	local IS_PLAYER = iid >= 1
 	local ENVIRONMENT_DEATH = sid == 0
 
-  warnDropStatus(id)
+  warn_drop_status(id)
 
 	if EXCEEDED_DEATHS or IS_PLAYER and IS_FRIENDLY_FIRE or ENVIRONMENT_DEATH then
 		return 1
@@ -26,4 +26,4 @@ function dropOnDeath(id, iid, sid)
 	end
 end
 
-addhook("die", "dropOnDeath")
+addhook("die", "drop_on_death")

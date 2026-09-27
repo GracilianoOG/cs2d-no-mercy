@@ -5,7 +5,7 @@ local TRIPLE_TURRET_ID = 12
 local KNIFE_ID = 50
 local WRENCH_ID = 74
 
-function dmgObject(id, dmg, pid)
+function damage_object(id, dmg, pid)
 	-- Instakill soldiers with knife --
 	if(object(id, "player") == SOLDIER_ID and player(pid, "weapontype") == KNIFE_ID and dmg == itemtype(KNIFE_ID, "dmg_z1")) then
 		parse ("killobject " .. id)
@@ -24,4 +24,4 @@ function dmgObject(id, dmg, pid)
 	end
 end
 
-addhook("objectdamage", "dmgObject")
+addhook("objectdamage", "damage_object")
