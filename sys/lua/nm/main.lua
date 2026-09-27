@@ -42,11 +42,11 @@ function noBuild(id)
 end
 
 -- Teleport Team "t" players "p" to "x,y" (in pixels) | Ex.: teleportTeam(2,96,96) --
-function teleportTeam(t, x, y)
+function teleportTeam(team, x, y)
 	local maxPlayers = tonumber(game("sv_maxplayers"))
-	for p = 1, maxPlayers, 1 do
-		if(player(p, "exists") == true) and (player(p, "team") == t) and (player(p, "health") > 0) then
-			parse ("setpos " .. p .. " " .. x .. " " .. y)
+	for player_id = 1, maxPlayers, 1 do
+		if(player(player_id, "exists") == true) and (player(player_id, "team") == team) and (player(player_id, "health") > 0) then
+			parse ("setpos " .. player_id .. " " .. x .. " " .. y)
 		end
 	end
 end
