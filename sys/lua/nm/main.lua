@@ -3,19 +3,12 @@ dofile("sys/lua/nm/loadout.lua")
 dofile("sys/lua/nm/players.lua")
 dofile("sys/lua/nm/death.lua")
 dofile("sys/lua/nm/damage.lua")
+dofile("sys/lua/nm/gameplus.lua")
 
 local colors = require("nm.colors")
 
 -- Local Variables --
 local image_id
-
--- Global Variables --
-gamePlus = {
-	bonusHardcore = false,
-	bonusArmor = false,
-	bonusChain = false,
-	bonusFlame = false,
-}
 
 -- Fadeout --
 function create_image()
