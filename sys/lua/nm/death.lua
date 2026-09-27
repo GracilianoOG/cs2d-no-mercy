@@ -12,12 +12,17 @@ local function warnDropStatus(id)
 end
 
 function dropOnDeath(id, iid, sid)
+	local EXCEEDED_DEATHS = player(id, "deaths") > MAX_DEATHS
+	local IS_FRIENDLY_FIRE = player(id, "team") == player(iid, "team")
+	local IS_PLAYER = iid >= 1
+	local ENVIRONMENT_DEATH = sid == 0
+
   warnDropStatus(id)
-	-- If (too many deaths) OR (friendly fire) AND [attacker](Is a player) OR (player suicided) THEN drops nothing --
-	if (player(id, "deaths") > MAX_DEATHS) or (player(id, "team") == (player(iid, "team")) and (iid >= 1) or (sid == 0)) then
-		return 1 -- Cannot drop
+
+	if EXCEEDED_DEATHS or IS_PLAYER and IS_FRIENDLY_FIRE or ENVIRONMENT_DEATH then
+		return 1
 	else
-		return 0 -- Otherwise, allows drop
+		return 0
 	end
 end
 
