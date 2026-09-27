@@ -10,7 +10,12 @@ local colors = require("nm.colors")
 local imageId
 
 -- Global Variables --
-gamePlus={bonusHardcore=false,bonusArmor=false,bonusChain=false,bonusFlame=false}
+gamePlus = {
+	bonusHardcore = false,
+	bonusArmor = false,
+	bonusChain = false,
+	bonusFlame = false,
+}
 
 -- Fadeout --
 function createImage()
@@ -26,22 +31,22 @@ function imageFadeout()
 end
 
 -- Cannot build with wrench --
-addhook("build","noBuild")
+addhook("build", "noBuild")
 function noBuild(id)
-	if(not(player(id,"weapontype")==74)) then
+	if(not(player(id, "weapontype") == 74)) then
 		return 0 -- Can place mines --
 	else
-		msg2(id,colors.yellow.."(!) "..colors.orange.."Wrench is only for "..colors.red.."combat!")
+		msg2(id, colors.yellow .. "(!) " .. colors.orange .. "Wrench is only for " .. colors.red .. "combat!")
 		return 1 -- Cannot build turrets, walls, etc. --
 	end
 end
 
 -- Teleport Team "t" players "p" to "x,y" (in pixels) | Ex.: teleportTeam(2,96,96) --
-function teleportTeam(t,x,y)
+function teleportTeam(t, x, y)
 	local maxPlayers = tonumber(game("sv_maxplayers"))
-	for p=1,maxPlayers,1 do
-		if(player(p,"exists")==true) and (player(p,"team")==t) and (player(p,"health")>0) then
-			parse ("setpos "..p.." "..x.." "..y)
+	for p = 1, maxPlayers, 1 do
+		if(player(p, "exists") == true) and (player(p, "team") == t) and (player(p, "health") > 0) then
+			parse ("setpos " .. p .. " " .. x .. " " .. y)
 		end
 	end
 end
