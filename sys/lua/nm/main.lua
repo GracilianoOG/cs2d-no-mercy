@@ -28,7 +28,7 @@ end
 -- Cannot build with wrench --
 addhook("build","noBuild")
 function noBuild(id)
-	if (not(player(id,"weapontype")==74)) then
+	if(not(player(id,"weapontype")==74)) then
 		return 0 -- Can place mines --
 	else
 		msg2(id,colors.yellow.."(!) "..colors.orange.."Wrench is only for "..colors.red.."combat!")
@@ -40,7 +40,7 @@ end
 function teleportTeam(t,x,y)
 	local maxPlayers = tonumber(game("sv_maxplayers"))
 	for p=1,maxPlayers,1 do
-		if (player(p,"exists")==true) and (player(p,"team")==t) and (player(p,"health")>0) then
+		if(player(p,"exists")==true) and (player(p,"team")==t) and (player(p,"health")>0) then
 			parse ("setpos "..p.." "..x.." "..y)
 		end
 	end

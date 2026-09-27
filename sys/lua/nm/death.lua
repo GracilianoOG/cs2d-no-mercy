@@ -2,7 +2,7 @@ local colors = require("nm.colors")
 local MAX_DEATHS = 3
 
 local function warnDropStatus(id)
-  if (player(id, "deaths") <= MAX_DEATHS) then
+  if(player(id, "deaths") <= MAX_DEATHS) then
     local player_deaths = player(id, "deaths")
     local remaining_lives = MAX_DEATHS - player_deaths
     msg2(id, colors.yellow .. "(!) " .. colors.orange .. "You died and won't receive full loadout. Remaining tries: " .. remaining_lives)
@@ -26,4 +26,4 @@ function dropOnDeath(id, iid, sid)
 	end
 end
 
-addhook ("die", "dropOnDeath")
+addhook("die", "dropOnDeath")

@@ -37,10 +37,10 @@ local function getDeathLoadout(id)
 end
 
 function chooseLoadout(id)
-	if (player(id, "team") == 2) then
+	if(player(id, "team") == 2) then
     getDefaultStats(id)
 
-		if (player(id, "deaths") <= 0) then
+		if(player(id, "deaths") <= 0) then
 			return getMainLoadout(id)
     else
 			return getDeathLoadout(id)
