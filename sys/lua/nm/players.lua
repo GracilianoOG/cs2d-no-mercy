@@ -17,5 +17,5 @@ function createHitEffect(id, sid, weapon, hpdmg)
 	end
 end
 
-addhook("team","blockTerroristPlayer")
-addhook("hit","createHitEffect")
+addhook("team", "blockTerroristPlayer")
+addhook("hit", "createHitEffect")
