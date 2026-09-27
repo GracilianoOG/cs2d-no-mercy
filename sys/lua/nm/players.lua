@@ -9,11 +9,13 @@ function blockTerroristPlayer(id, team)
 end
 
 function createHitEffect(id, sid, weapon, hpdmg)
-	if(player(id, "bot") == false) and (hpdmg >= 0 and hpdmg < 10) then
-		parse ("Shake " .. id .. " 2") -- Minor damage --
-	elseif(player(id, "bot") == false) and (hpdmg >= 10) then
-		parse("Shake " .. id .. " 4") -- Major damage --
-		parse("sv_sound2 " .. id .. hit_sounds[math.random(1,3)])
+	if player(id, "bot") == false then
+		if(hpdmg >= 0 and hpdmg < 10) then
+			parse ("Shake " .. id .. " 2")
+		elseif(hpdmg >= 10) then
+			parse("Shake " .. id .. " 4")
+			parse("sv_sound2 " .. id .. hit_sounds[math.random(1,3)])
+		end
 	end
 end
 
