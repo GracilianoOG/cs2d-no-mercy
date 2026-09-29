@@ -5,7 +5,6 @@ dofile("sys/lua/nm/death.lua")
 dofile("sys/lua/nm/damage.lua")
 dofile("sys/lua/nm/gameplus.lua")
 
--- Fadeout --
 local function image_fadeout(image_id)
 	tween_alpha(image_id, 800, 0)
 end
@@ -19,7 +18,6 @@ function create_image()
 	timer(12000, "image_fadeout", image_id)
 end
 
--- Teleport Team "t" players "p" to "x,y" (in pixels) | Ex.: teleportTeam(2,96,96) --
 function teleport_team(team, x, y)
 	local max_players = tonumber(game("sv_maxplayers"))
 	for player_id = 1, max_players, 1 do
