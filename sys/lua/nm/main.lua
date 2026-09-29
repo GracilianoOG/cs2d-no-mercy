@@ -6,6 +6,10 @@ dofile("sys/lua/nm/damage.lua")
 dofile("sys/lua/nm/gameplus.lua")
 
 -- Fadeout --
+local function image_fadeout(image_id)
+	tween_alpha(image_id, 800, 0)
+end
+
 function create_image()
 	local image_id
 	image_id = image("gfx/block.bmp", 128, 2208, 3)
@@ -13,10 +17,6 @@ function create_image()
 	imagepos(image_id, 128+528, 2208+320, 0)
 	imagecolor(image_id, 0, 0, 0)
 	timer(12000, "image_fadeout", image_id)
-end
-
-function image_fadeout(image_id)
-	tween_alpha(image_id, 800, 0)
 end
 
 -- Teleport Team "t" players "p" to "x,y" (in pixels) | Ex.: teleportTeam(2,96,96) --
