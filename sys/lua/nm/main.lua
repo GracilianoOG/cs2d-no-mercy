@@ -5,19 +5,17 @@ dofile("sys/lua/nm/death.lua")
 dofile("sys/lua/nm/damage.lua")
 dofile("sys/lua/nm/gameplus.lua")
 
--- Local Variables --
-local image_id
-
 -- Fadeout --
 function create_image()
+	local image_id
 	image_id = image("gfx/block.bmp", 128, 2208, 3)
 	imagescale(image_id, 33, 20)
 	imagepos(image_id, 128+528, 2208+320, 0)
 	imagecolor(image_id, 0, 0, 0)
-	timer(12000, "image_fadeout")
+	timer(12000, "image_fadeout", image_id)
 end
 
-function image_fadeout()
+function image_fadeout(image_id)
 	tween_alpha(image_id, 800, 0)
 end
 
