@@ -5,8 +5,6 @@ dofile("sys/lua/nm/death.lua")
 dofile("sys/lua/nm/damage.lua")
 dofile("sys/lua/nm/gameplus.lua")
 
-local colors = require("nm.colors")
-
 -- Local Variables --
 local image_id
 
@@ -21,17 +19,6 @@ end
 
 function image_fadeout()
 	tween_alpha(image_id, 800, 0)
-end
-
--- Cannot build with wrench --
-addhook("build", "no_build")
-function no_build(id)
-	if(not(player(id, "weapontype") == 74)) then
-		return 0 -- Can place mines --
-	else
-		msg2(id, colors.yellow .. "(!) " .. colors.orange .. "Wrench is only for " .. colors.red .. "combat!")
-		return 1 -- Cannot build turrets, walls, etc. --
-	end
 end
 
 -- Teleport Team "t" players "p" to "x,y" (in pixels) | Ex.: teleportTeam(2,96,96) --
