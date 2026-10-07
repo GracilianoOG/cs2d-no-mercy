@@ -31,6 +31,22 @@ _Run. Think. Shoot. Live._
 - Scripts developed with the LUA language
 - Images and screenshots edited with GIMP
 
+## ❤️ Credits
+
+| Credit                   | Contribution                                                           |
+| ------------------------ | ---------------------------------------------------------------------- |
+| **Unreal Software**      | CS2D                                                                   |
+| **Valve**                | Textures (tiles and decals), sounds, music                             |
+| **Gearbox**              | Music, sounds                                                          |
+| **Useigor**              | Scientists and Houndeye sprites                                        |
+| **ksan_leon**            | Amazing HD skins for CS2D (screenshots)                                |
+| **Me!**                  | Map, script, all “decoration” sprites, and `warn_lght.png`             |
+| **Sprinkles**            | [Sound effect](https://freesound.org/people/djcosmoore/sounds/166481/) |
+| **Fire alarm**           | [Sound effect](https://freesound.org/people/consto/sounds/393524/)     |
+| **Paper pickup**         | [Sound effect](https://freesound.org/people/gynation/sounds/82379/)    |
+| **Zombies eating flesh** | [Sound effect](http://soundbible.com/928-Tearing-Into-Flesh.html)      |
+| **Uncredited**           | Everyone who created textures and sprites included in the map          |
+
 ## 🔗 Links
 
 - [Lua Style Guide](http://lua-users.org/wiki/LuaStyleGuide)
