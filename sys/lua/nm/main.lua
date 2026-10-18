@@ -10,8 +10,10 @@ function image_fadeout(image_id)
 end
 
 function create_image(path, x, y, width, height)
+	local GRID_CELL = 32
+	local HIDE_ALL = 3
 	local image_id
-	image_id = image("gfx/" .. path, x * 32, y * 32, 3)
+	image_id = image("gfx/" .. path, x * GRID_CELL, y * GRID_CELL, HIDE_ALL)
 	imagescale(image_id, width, height)
 	imagecolor(image_id, 0, 0, 0)
 	timer(12000, "image_fadeout", image_id)
