@@ -5,7 +5,7 @@ dofile("sys/lua/nm/death.lua")
 dofile("sys/lua/nm/damage.lua")
 dofile("sys/lua/nm/gameplus.lua")
 
-local function image_fadeout(image_id)
+function image_fadeout(image_id)
 	tween_alpha(image_id, 800, 0)
 end
 
